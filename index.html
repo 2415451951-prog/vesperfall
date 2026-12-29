@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>烬誓 · 沉钟堡 | VESPERFALL</title><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b0d11"><link rel="preload" as="font" type="font/woff2" crossorigin href="./vf-902574a18571dbe7-inscription.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="./vf-94e5321790578367-manuscript.woff2"><link rel="preload" as="image" href="./vf-d543f6ad275bdbb7-vesper.webp"><link rel="preload" as="image" href="./vf-f356bd66ec00f7e2-wordmark.png"><link rel="modulepreload" href="./vf-JPBW3G2O-game.js"><link rel="modulepreload" href="./vf-OAL6ZVJE-chunk.js"><link rel="modulepreload" href="./vf-Y7IH3QGI-chunk.js"><style>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>烬誓 · 沉钟堡 | VESPERFALL</title><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b0d11"><link rel="preload" as="font" type="font/woff2" crossorigin href="./vf-902574a18571dbe7-inscription.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="./vf-94e5321790578367-manuscript.woff2"><link rel="preload" as="image" href="./vf-d543f6ad275bdbb7-vesper.webp"><link rel="preload" as="image" href="./vf-f356bd66ec00f7e2-wordmark.png"><link rel="modulepreload" href="./vf-2VRHFTEG-game.js"><link rel="modulepreload" href="./vf-2MOHYXPN-chunk.js"><link rel="modulepreload" href="./vf-FXE7I7I3-chunk.js"><style>
 html,body{margin:0;background:#07090b;color:#e8ddbe;overflow:hidden;height:100%;width:100%}#world{display:block;width:100%;height:100%}#init{position:absolute;inset:0;display:grid;place-content:center;background:radial-gradient(ellipse at 50% 92%,#32261f,#0a0c10 72%);font-family:"STZhongsong","Songti SC","SimSun",serif;text-align:center;font-size:clamp(18px,2vmin,27px);letter-spacing:6px}#init b{font:100 11px Georgia;letter-spacing:7px;color:#ac9466;margin:18px}#init svg{width:68px;height:68px;margin:0 auto 20px;stroke:#d8aa59;fill:none;stroke-width:1.4;animation:turn 8s linear infinite}@keyframes turn{to{transform:rotate(360deg)}}@font-face{font-family:Ash;src:local("STZhongsong"),local("华文中宋"),local("Songti SC")}@font-face{font-family:Etch;src:local("STXingkai"),local("华文行楷"),local("STKaiti"),local("KaiTi")}
 *{box-sizing:border-box}body{--brass:#bb9055;--gold:#f5d599;--ivory:#fbedd4;--ink:#0e1014;--line:#d5b9854d;--serif:Ash,"STZhongsong",SimSun,serif;--roman:Garamond,Georgia,"Times New Roman",serif;--sans:"Microsoft YaHei UI","PingFang SC",sans-serif;font:18px var(--sans);color:var(--ivory);user-select:none;cursor:default}
 #ui{position:absolute;left:0;top:0;transform-origin:0 0;pointer-events:none}
@@ -778,6 +778,17 @@ body{--chart-paper:url("./vf-a18186113f3258d9-cartography.webp");--brass:#ba9d65
 .artNote,.artStudy .small{font:16px/1.6 var(--sans);color:#d4c7b3;letter-spacing:.45px}
 .artStudy .small{color:#b7a896;font-size:15px}
 .gallery .artStudy button:is(:hover,:focus-visible),.gallery .usage button.examine:hover{color:#fff1be;background-color:#a7793540;box-shadow:inset 0 0 0 1px #edce8661}
+
+/* A small row of frost lenses is nested in existing target furniture.
+   The hollow setting is a prospective shard, the full setting is aimed. */
+#hud .tag .shardPlan{position:absolute;top:calc(100% - 1px);left:50%;transform:translateX(-50%);display:flex;gap:0;align-items:center;justify-content:center;height:13px;line-height:0;pointer-events:none;background:radial-gradient(ellipse at center,#091925b8 25%,transparent 78%);filter:drop-shadow(0 1px 1px #050d15)}
+#hud .lock .shardPlan{top:calc(100% + 6px)}
+#hud .shardPlan b{position:relative;display:block;flex:0 0 11px;width:11px;height:13px;background:#05111e;clip-path:polygon(50% 0,94% 42%,94% 53%,50% 100%,6% 53%,6% 42%)}
+#hud .shardPlan b:before,#hud .shardPlan b:after{content:"";position:absolute;inset:1px;clip-path:inherit;background:#b5d8e5}
+#hud .shardPlan b:after{inset:3px;background:#112534}
+#hud .shardPlan b.lit:before{background:linear-gradient(127deg,#f3ffff 43%,#89d9fe 46%,#3481b9 81%)}
+#hud .shardPlan b.lit:after{inset:2px 4px 3px;background:#f5ffff}
+#hud .shardPlan[hidden],#hud .shardPlan b[hidden]{display:none}
 /* Reading scale is independent of the lens resolution, grid and title type. */
 #ui{--body:19px;--note:16.5px;--calls:21px}
 #ui[data-text="0"]{--body:17px;--note:15px;--calls:19px}
@@ -1380,7 +1391,7 @@ body{--chart-paper:url("./vf-a18186113f3258d9-cartography.webp");--brass:#ba9d65
 .passage button.continuePack:not([hidden])+button{margin-top:0}
 #retryBoot{position:relative;pointer-events:auto;color:#f2d69d;background:#31251c;font:18px var(--serif);border:1px solid #af905f;padding:10px 26px;margin-top:20px;cursor:pointer}
 #retryBoot:focus-visible,#retryBoot:hover{background:#57432b;border-color:#dfbd81}
-</style><script type="module" src="./vf-JPBW3G2O-game.js" onerror="var p=document.getElementById(&quot;loadLabel&quot;);if(p){p.textContent=&quot;启动文件未能下载&quot;;var b=document.createElement(&quot;button&quot;);b.textContent=&quot;重新加载&quot;;b.id=&quot;retryBoot&quot;;b.onclick=function(){location.reload()};p.after(b)}"></script><!--
+</style><script type="module" src="./vf-2VRHFTEG-game.js" onerror="var p=document.getElementById(&quot;loadLabel&quot;);if(p){p.textContent=&quot;启动文件未能下载&quot;;var b=document.createElement(&quot;button&quot;);b.textContent=&quot;重新加载&quot;;b.id=&quot;retryBoot&quot;;b.onclick=function(){location.reload()};p.after(b)}"></script><!--
 The MIT License
 
 Copyright © 2010-2025 three.js authors
